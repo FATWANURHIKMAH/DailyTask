@@ -3,18 +3,21 @@ from tkinter import ttk
 
 from task import CATEGORIES, PRIORITIES
 
-# ---------- Palet warna tema gelap ----------
-BG = "#14142b"        # latar utama
-CARD = "#1f1f3d"      # latar kartu / panel
-INPUT = "#2b2b52"     # kolom input
-BORDER = "#3a3a6a"
-TEXT = "#eceaff"
-MUTED = "#9a98c4"
-ACCENT = "#8b7bff"    # ungu
-GREEN = "#4ade80"
-YELLOW = "#fbbf24"
-RED = "#f87171"
-BLUE = "#60a5fa"
+# ---------- Palet warna tema cerah (pastel) ----------
+BG = "#fdf2f8"        # latar utama: pink lembut
+CARD = "#ffffff"      # latar kartu / panel
+INPUT = "#f3e8ff"     # kolom input: lavender muda
+BORDER = "#e9d5ff"
+TEXT = "#3b2a5a"
+MUTED = "#8b7aa8"
+ACCENT = "#8b5cf6"    # ungu cerah
+PINK = "#ec4899"
+GREEN = "#10b981"
+YELLOW = "#d97706"
+RED = "#e11d48"
+BLUE = "#3b82f6"
+ROW_LATE = "#ffe4e6"  # latar baris terlambat
+ROW_SOON = "#fef3c7"  # latar baris mendekati deadline
 
 FONT = "Segoe UI"
 
@@ -32,7 +35,7 @@ def apply_theme(root):
     style.configure("TLabel", background=BG, foreground=TEXT)
     style.configure("Card.TLabel", background=CARD, foreground=TEXT)
     style.configure("Muted.TLabel", foreground=MUTED)
-    style.configure("Title.TLabel", font=(FONT, 24, "bold"), foreground=ACCENT)
+    style.configure("Title.TLabel", font=(FONT, 24, "bold"), foreground=PINK)
     style.configure("Heading.TLabel", background=CARD, font=(FONT, 11, "bold"))
 
     # Input
@@ -52,13 +55,15 @@ def apply_theme(root):
     root.option_add("*TCombobox*Listbox.selectBackground", ACCENT)
 
     # Tombol
-    for name, color, hover in [("TButton", ACCENT, "#a094ff"),
-                               ("Green.TButton", "#22a55a", "#2fc46d"),
-                               ("Red.TButton", "#d9534f", "#ee6b67"),
+    for name, color, hover in [("TButton", ACCENT, "#7c3aed"),
+                               ("Green.TButton", GREEN, "#059669"),
+                               ("Red.TButton", "#f43f5e", RED),
                                ("Ghost.TButton", INPUT, BORDER)]:
         style.configure(name, background=color, foreground="white",
                         borderwidth=0, padding=(14, 7), font=(FONT, 10, "bold"))
         style.map(name, background=[("active", hover)])
+
+    style.configure("Ghost.TButton", foreground=ACCENT)
 
     # Tabel
     style.configure("Treeview", background=CARD, fieldbackground=CARD,
@@ -74,8 +79,8 @@ def apply_theme(root):
 
     # Progress bar & scrollbar
     style.configure("Horizontal.TProgressbar", troughcolor=INPUT,
-                    background=GREEN, borderwidth=0, thickness=12,
-                    bordercolor=BG, lightcolor=GREEN, darkcolor=GREEN)
+                    background=PINK, borderwidth=0, thickness=12,
+                    bordercolor=BG, lightcolor=PINK, darkcolor=PINK)
     style.configure("Vertical.TScrollbar", background=INPUT, troughcolor=CARD,
                     arrowcolor=MUTED, borderwidth=0, bordercolor=CARD,
                     lightcolor=INPUT, darkcolor=INPUT)
@@ -213,8 +218,8 @@ class TaskTable(ttk.Frame):
         self.tree.tag_configure("Sedang", foreground=YELLOW)
         self.tree.tag_configure("Rendah", foreground=GREEN)
         self.tree.tag_configure("Selesai", foreground=MUTED)
-        self.tree.tag_configure("Terlambat", background="#4a2038")
-        self.tree.tag_configure("Mendekati", background="#44381c")
+        self.tree.tag_configure("Terlambat", background=ROW_LATE)
+        self.tree.tag_configure("Mendekati", background=ROW_SOON)
 
         scrollbar = ttk.Scrollbar(self, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=scrollbar.set)
